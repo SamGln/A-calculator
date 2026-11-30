@@ -18,17 +18,24 @@ const equal = document.querySelector("#equal");
 const percentage = document.querySelector("#percentage");
 const zero = document.querySelector("#zero");
 const comma = document.querySelector("#comma");
-
+const no_calculation = document.querySelector("#no_calculation");
+const history_id = document.querySelector("#history_id");
 const calculation_field = document.querySelector("#calculation_field");
 const result_field = document.querySelector("#result_field");
+const clear = document.querySelector("#clear");
 
 // Variables
 let character_string;
 let character_split;
 
 // detect events
+clear.addEventListener("click", () => {
+    clearLocalStorage();
+    removeElement();
+    no_calculation.style.display = "block";
+});
 reset.addEventListener('click', () => {
-    calculation_field.value = 0;
+    calculation_field.value = "";
     result_field.textContent = 0;
 });
 equal.addEventListener('click', () => {
@@ -170,7 +177,7 @@ function displayComma() {
         check_consecutive_comma();
         calculation_field.value += ".";
     } catch (error) {
-        
+        console.log(error.message);
     }
 }
 
@@ -178,7 +185,6 @@ function displayComma() {
 function prepareOperation() {
     character_string = calculation_field.value;
     character_split = character_string.split(" ");
-    console.log(character_split);
     let cumul = Number(character_split[0]);
     for (let i = 1; i < character_split.length; i++) {
         if (character_split[i] === "+") {
@@ -194,7 +200,14 @@ function prepareOperation() {
             cumul /= 100;
         }
     }
-    displayResult(cumul);
+    try {
+        check_operation_possibiliy(cumul);
+        displayResult(cumul);
+        addHistory(character_string, String(cumul));
+    } catch (error) {
+        console.log("Impossible operation");
+    }
+    
 }
 
 // function prepareOperation() {
@@ -244,7 +257,7 @@ function checksDivisionError() {
 
 function checks_consecutive_operators() {
     const check_characters = calculation_field.value;
-    console.log(check_characters.endsWith(" ÷ "));
+    // console.log(check_characters.endsWith(" ÷ "));
     if (check_characters.endsWith(" + ") || check_characters.endsWith(" - ") || check_characters.endsWith(" ÷ ") || check_characters.endsWith(" × ") || check_characters.endsWith(" % ")) {
         throw new Error("Consecutive operators");
     }
@@ -257,11 +270,80 @@ function check_consecutive_comma() {
     }
 }
 
+function check_operation_possibiliy(entry) {
+    if (NaN(entry)) throw new Error("Operation Impossible");
+}
+
 
 function limitToTwoNumbers() {
     character_string = calculation_field.value;
     character_split = character_string.split(" ");
     if (character_split.length >= 3) {
-        throw new Error("Stop !");
+        throw new Error("Stop ! operations limited to two numbers");
     }
+}
+
+// 
+function addHistory(operation, result) {
+    const oneTimeOperation = {operation, result};
+    if (localStorage.getItem("listOperations") === null) {
+        localStorage.setItem("listOperations", JSON.stringify([oneTimeOperation]));
+        no_calculation.style.display = "none";
+        removeElement();
+        display_backup_operations();
+    } else {
+        let backup = JSON.parse(localStorage.getItem("listOperations"));
+        backup.push(oneTimeOperation);
+        localStorage.setItem("listOperations", JSON.stringify(backup));
+        removeElement();
+        display_backup_operations();
+    }
+}
+
+function display_backup_operations() {
+    const backup = JSON.parse(localStorage.getItem("listOperations"));
+    backup.forEach(content => {
+        let history_list = document.createElement("div");
+        let history_block = document.createElement("div");
+        let hours = document.createElement("div");
+        let history_operation = document.createElement("div");
+        let history_result = document.createElement("div");
+
+        history_list.classList.add("history_list");
+        history_block.classList.add("history_block");
+        hours.classList.add("hours");
+        history_operation.classList.add("history_operation");
+        history_result.classList.add("history_result");
+
+        history_result.textContent = content.result;
+        history_operation.textContent = content.operation;
+         
+        history_block.append(history_operation, history_result);
+        history_list.append(hours, history_block);
+        history_id.append(history_list);
+    });
+}
+
+function removeElement() {
+    const hours = document.querySelectorAll(".hours");
+    const history_operation = document.querySelectorAll(".history_operation");
+    const history_result = document.querySelectorAll(".history_result");
+    const history_block = document.querySelectorAll(".history_block");
+    const history_list = document.querySelectorAll(".history_list");
+    hours.forEach(element => element.remove());
+    history_operation.forEach(element => element.remove());
+    history_result.forEach(element => element.remove());
+    history_block.forEach(element => element.remove());
+    history_list.forEach(element => element.remove());
+}
+
+function clearLocalStorage() {
+    localStorage.removeItem("listOperations");
+}
+
+// Check LocalStorage
+if (localStorage.getItem("listOperations") !== null) {
+    display_backup_operations();
+} else {
+    no_calculation.style.display = "block";
 }

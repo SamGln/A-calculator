@@ -13,10 +13,82 @@ body {
 main {
     background-color: #000000;
     color: #ffffff;
-    width: 450px;
+    width: 650px;
     border: 5px solid #434041;
     border-radius: 12px;
     margin-top: 10px;
+}
+
+#section_first {
+    border-right: #212025 1px solid;
+}
+
+#history_id {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+#history_head {
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #a3a3a3;
+    padding: 0 7px;
+}
+
+#clear {
+    background-color: #CAAB00;
+    color: #000000;
+    border-width: 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+#clear:hover {
+    background-color: #eeca00;
+}
+
+#no_calculation {
+    padding: 7px;
+    margin: 7px;
+    background-color: #212025;
+    font-size: 14px;
+    border: #434041 1px solid;
+    border-radius: 3px;
+    color: #a3a3a3;
+    display: none;
+}
+
+.history_list {
+    font-size: 12px;
+    display: flex;
+    background-color: #212025;
+    margin: 7px;
+    justify-content: space-between;
+    padding: 7px;
+    align-items: center;
+    /* display:none; */
+}
+
+.hours {
+    color: #CAAB00;
+}
+
+.history_operation {
+    color: #a3a3a3;
+}
+
+.history_result {
+    color: white;
+    font-size: 16px;
+    text-align: right;
+    margin-top: 4px;
+}
+
+section {
+    display: flex;
 }
 
 h1 {

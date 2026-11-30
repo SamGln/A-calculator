@@ -11,13 +11,14 @@
 <body>
     <main>
         <section id="main_section">
-            <h1>Calculator</h1>
-            <div id="operation_field">
-                <!-- <div id="calculation_field"><span id="empty">0</span></div> -->
-                 <input type="text" readonly id="calculation_field" name="calculation_field" placeholder="0">
-                <div id="result_field">0</div>
-            </div>
-            <div id="container">
+            <div id="section_first">
+               <h1>Calculator</h1>
+                <div id="operation_field">
+                    <!-- <div id="calculation_field"><span id="empty">0</span></div> -->
+                    <input type="text" readonly id="calculation_field" name="calculation_field" placeholder="0">
+                    <div id="result_field">0</div>
+                </div>
+                <div id="container">
                 <div class="symbols" id="reset">AC</div>
                 <div class="symbols" id="divide">÷</div>
                 <div class="symbols" id="multiplication">×</div>
@@ -37,6 +38,23 @@
                 <div class="box"     id="percentage">%</div>
                 <div class="box"     id="zero">0</div>
                 <div class="box"     id="comma">.</div>
+            </div> 
+            </div>
+            <div id="history_id">
+                <div id="history_head">
+                    <p>History</p>
+                    <button id="clear">✖ Clear</button>
+                </div>
+
+                <div id="no_calculation">No calculations yet</div>
+
+                <!-- <div class="history_list">
+                    <div class="hours">18:21</div>
+                    <div class="history_block">
+                        <div class="history_operation">20 + 10</div>
+                        <div class="history_result">30</div>
+                    </div>
+                </div> -->
             </div>
         </section>
     </main>
