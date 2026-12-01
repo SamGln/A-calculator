@@ -18,34 +18,23 @@
 
 //  Closures
 
+// const tableau = ["1", "+", "2", "×", "3"];
+// cumul = Number(tableau[0]);
 
-// tu sais je suis entrain de bloquer sur la calculatrice que je suis entrain de coder et j'ai besoin de ton aide. 
+// for (let i = 1; i < tableau.length; i++) {
+//     if (tableau[i] === "+") {
+//         cumul += Number(tableau[i+1]);
+//     } else if (tableau[i] === "-") {
+//         cumul -= Number(tableau[i+1]);
+//     } else if (tableau[i] === "÷") {
+//         cumul /= Number(tableau[i+1]);
+//     } else if (tableau[i] === "×") {
+//         cumul *= Number(tableau[i+1]);
+//     }
+// }
+// // console.log(cumul);
 
-// Maintenant, je ne veux pas que tu me donne la solution à moins que je ne te le demande expressement. 
-
-// J'ai juste besoins d'indices. Et s'il te plait, tu agira comme un mentor. Je le repète je ne veux pas que tu me donne le code tout fait. Je voudrais juste des indices pour m'eclairer. Parce que je veux tout coder moi même sans qu'on ne me donne la solution.
-
-const nombres = [0, 1, 2];
-const operateurs = ["+", "-"];
-let cumul = 0;
-
-const tableau = ["1", "+", "2", "×", "3"];
-cumul = Number(tableau[0]);
-
-for (let i = 1; i < tableau.length; i++) {
-    if (tableau[i] === "+") {
-        cumul += Number(tableau[i+1]);
-    } else if (tableau[i] === "-") {
-        cumul -= Number(tableau[i+1]);
-    } else if (tableau[i] === "÷") {
-        cumul /= Number(tableau[i+1]);
-    } else if (tableau[i] === "×") {
-        cumul *= Number(tableau[i+1]);
-    }
-}
-// console.log(cumul);
-
-console.log(10 - 1);
+// console.log(10 - 1);
 
 // tableau.reduce((cumul, currentValue) => {
 //     if (currentValue === "+") {
@@ -108,3 +97,8 @@ console.log(10 - 1);
 // }
 
 // // 
+
+// const now = new Date();
+// // console.log(now);
+// const epoch = new Date(0);
+// console.log(epoch);

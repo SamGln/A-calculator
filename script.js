@@ -39,7 +39,8 @@ reset.addEventListener('click', () => {
     result_field.textContent = 0;
 });
 equal.addEventListener('click', () => {
-    checksDivisionError();
+    // checksDivisionError();
+    prepareOperation();
 });
 
 // 
@@ -182,33 +183,60 @@ function displayComma() {
 }
 
 // 
+
 function prepareOperation() {
     character_string = calculation_field.value;
     character_split = character_string.split(" ");
-    let cumul = Number(character_split[0]);
-    for (let i = 1; i < character_split.length; i++) {
-        if (character_split[i] === "+") {
-            cumul += Number(character_split[i+1]);
-        } else if (character_split[i] === "-") {
-            cumul -= Number(character_split[i+1]);
-        } else if (character_split[i] === "÷") {
-            if(Number(character_split[i+1]) === 0) throw new Error("Cannot divide by zero");
-            cumul /= Number(character_split[i+1]);
-        } else if (character_split[i] === "×") {
-            cumul *= Number(character_split[i+1]);
-        } else if (character_split[i] === "%") {
-            cumul /= 100;
-        }
-    }
+    let result;
     try {
-        check_operation_possibiliy(cumul);
-        displayResult(cumul);
-        addHistory(character_string, String(cumul));
+        if (character_split[1] === "+") {
+        result = Number(character_split[0]) + Number(character_split[2]);
+        } else if(character_split[1] === "-") {
+            result = Number(character_split[0]) - Number(character_split[2]);
+        } else if(character_split[1] === "÷") {
+            checksDivisionError(character_split[2]);
+            result = Number(character_split[0]) / Number(character_split[2]);
+        } else if(character_split[1] === "×") {
+            result = Number(character_split[0]) * Number(character_split[2]);
+        } else {
+            return;
+        }
+        check_faisability(character_split[0], character_split[2]);
+        displayResult(result);
+        addHistory(character_string, String(result)); 
     } catch (error) {
-        console.log("Impossible operation");
+        result_field.textContent = error.message;
+        console.log(error.message);
     }
-    
 }
+
+// function prepareOperation() {
+//     character_string = calculation_field.value;
+//     character_split = character_string.split(" ");
+//     let cumul = Number(character_split[0]);
+//     for (let i = 1; i < character_split.length; i++) {
+//         if (character_split[i] === "+") {
+//             cumul += Number(character_split[i+1]);
+//         } else if (character_split[i] === "-") {
+//             cumul -= Number(character_split[i+1]);
+//         } else if (character_split[i] === "÷") {
+//             if(Number(character_split[i+1]) === 0) throw new Error("Cannot divide by zero");
+//             cumul /= Number(character_split[i+1]);
+//         } else if (character_split[i] === "×") {
+//             cumul *= Number(character_split[i+1]);
+//         } else if (character_split[i] === "%") {
+//             cumul /= 100;
+//         }
+//     }
+//     try {
+//         check_operation_possibiliy(cumul);
+//         displayResult(cumul);
+//         addHistory(character_string, String(cumul));
+//     } catch (error) {
+//         console.log(error.message);
+//     }
+    
+// }
 
 // function prepareOperation() {
 //     character_string = calculation_field.value;
@@ -233,6 +261,11 @@ function displayResult(result) {
     result_field.textContent = Number(result.toFixed(2));
 }
 
+function check_faisability(number1, number2) {
+    if (number1 === "" || number2 === "") throw new Error("Impossible Operation");
+    if (Number.isNaN(Number(number1)) || Number.isNaN(Number(number2))) throw new Error("Impossible Operation");
+}
+
 // BackSpace
 backspace.addEventListener('click', () => {
     character_string = calculation_field.value;
@@ -247,12 +280,8 @@ backspace.addEventListener('click', () => {
 });
 
 // Errors Handling
-function checksDivisionError() {
-    try {
-        prepareOperation();
-    } catch (error) {
-        result_field.textContent = error.message;
-    }
+function checksDivisionError(secondNumber) {
+    if (Number(secondNumber) === 0) throw new Error("Cannot divide by zero");
 }
 
 function checks_consecutive_operators() {
@@ -268,10 +297,6 @@ function check_consecutive_comma() {
     if (check_comma.endsWith(".")) {
         throw new Error("Consecutive comma");
     }
-}
-
-function check_operation_possibiliy(entry) {
-    if (NaN(entry)) throw new Error("Operation Impossible");
 }
 
 
@@ -303,6 +328,7 @@ function addHistory(operation, result) {
 function display_backup_operations() {
     const backup = JSON.parse(localStorage.getItem("listOperations"));
     backup.forEach(content => {
+        // const date = getTime();
         let history_list = document.createElement("div");
         let history_block = document.createElement("div");
         let hours = document.createElement("div");
@@ -317,6 +343,7 @@ function display_backup_operations() {
 
         history_result.textContent = content.result;
         history_operation.textContent = content.operation;
+        // hours.textContent = date.hours + ":" + date.minutes;
          
         history_block.append(history_operation, history_result);
         history_list.append(hours, history_block);
@@ -339,6 +366,14 @@ function removeElement() {
 
 function clearLocalStorage() {
     localStorage.removeItem("listOperations");
+}
+
+function getTime() {
+    const date = new Date();
+    return {
+        hours: date.getHours(),
+        minutes: date.getMinutes()
+    }
 }
 
 // Check LocalStorage
