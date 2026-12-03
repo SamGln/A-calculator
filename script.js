@@ -39,7 +39,6 @@ reset.addEventListener('click', () => {
     result_field.textContent = 0;
 });
 equal.addEventListener('click', () => {
-    // checksDivisionError();
     prepareOperation();
 });
 
@@ -198,12 +197,17 @@ function prepareOperation() {
             result = Number(character_split[0]) / Number(character_split[2]);
         } else if(character_split[1] === "×") {
             result = Number(character_split[0]) * Number(character_split[2]);
+        } else if(character_split[1] === "%") {
+            result = Number(character_split[0] / 100);
+            displayResult(result); 
+            addHistory(character_string, String(result));
+            return;
         } else {
             return;
         }
         check_faisability(character_split[0], character_split[2]);
-        displayResult(result);
-        addHistory(character_string, String(result)); 
+        displayResult(result); 
+        addHistory(character_string, String(result));
     } catch (error) {
         result_field.textContent = error.message;
         console.log(error.message);
@@ -263,7 +267,7 @@ function displayResult(result) {
 
 function check_faisability(number1, number2) {
     if (number1 === "" || number2 === "") throw new Error("Impossible Operation");
-    if (Number.isNaN(Number(number1)) || Number.isNaN(Number(number2))) throw new Error("Impossible Operation");
+    // if (Number.isNaN(Number(number1)) || Number.isNaN(Number(number2))) throw new Error("Impossible Operation");
 }
 
 // BackSpace
@@ -310,7 +314,10 @@ function limitToTwoNumbers() {
 
 // 
 function addHistory(operation, result) {
-    const oneTimeOperation = {operation, result};
+    const date = new Date();
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    const oneTimeOperation = {operation, result, hours, minutes};
     if (localStorage.getItem("listOperations") === null) {
         localStorage.setItem("listOperations", JSON.stringify([oneTimeOperation]));
         no_calculation.style.display = "none";
@@ -328,7 +335,6 @@ function addHistory(operation, result) {
 function display_backup_operations() {
     const backup = JSON.parse(localStorage.getItem("listOperations"));
     backup.forEach(content => {
-        // const date = getTime();
         let history_list = document.createElement("div");
         let history_block = document.createElement("div");
         let hours = document.createElement("div");
@@ -343,7 +349,7 @@ function display_backup_operations() {
 
         history_result.textContent = content.result;
         history_operation.textContent = content.operation;
-        // hours.textContent = date.hours + ":" + date.minutes;
+        hours.textContent = content.hours + ":" + content.minutes;
          
         history_block.append(history_operation, history_result);
         history_list.append(hours, history_block);
@@ -368,13 +374,6 @@ function clearLocalStorage() {
     localStorage.removeItem("listOperations");
 }
 
-function getTime() {
-    const date = new Date();
-    return {
-        hours: date.getHours(),
-        minutes: date.getMinutes()
-    }
-}
 
 // Check LocalStorage
 if (localStorage.getItem("listOperations") !== null) {
